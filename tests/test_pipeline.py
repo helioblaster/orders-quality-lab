@@ -1,4 +1,5 @@
 import csv
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -45,7 +46,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(oct_online["avg_paid_ticket_brl"], "62.50")
             self.assertIn("Aceitos: 7; rejeitados: 5", (out / "dashboard.html").read_text(encoding="utf-8"))
             run(HERE / "data" / "orders.csv", out)
-            with sqlite3.connect(out / "orders.sqlite3") as db:
+            with closing(sqlite3.connect(out / "orders.sqlite3")) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM orders").fetchone()[0], 7)
     def test_schema_fails_closed(self):
         with tempfile.TemporaryDirectory() as d:

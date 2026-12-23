@@ -5,6 +5,7 @@ import html
 import re
 import sqlite3
 from collections import defaultdict
+from contextlib import closing
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -80,7 +81,7 @@ SELECT substr(order_date,1,7) AS month, channel,
 FROM orders GROUP BY month, channel ORDER BY month, channel;
 """
 def persist(db, accepted):
-    with sqlite3.connect(db) as con:
+    with closing(sqlite3.connect(db)) as con:
         con.executescript(SCHEMA)
         # Snapshot replacement is atomic and idempotent, not an incremental ledger.
         with con:
