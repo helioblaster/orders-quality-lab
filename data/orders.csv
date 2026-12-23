@@ -1,0 +1,13 @@
+order_id,order_date,channel,status,amount_brl
+O-001,2026-10-01,online,paid,100.00
+O-002,2026-10-02,store,paid,250.50
+O-003,2026-10-02,online,canceled,40.00
+O-002,2026-10-02,store,paid,250.50
+O-004,2026-10-03,online,refunded,80.25
+O-005,2026-10-03,store,paid,-5.00
+O-006,2026-10-04,online,paid,90.00
+O-006,2026-10-04,online,paid,99.00
+O-007,2026-10-05,online,paid,25.00
+O-008,2026-11-01,store,paid,300.00
+O-009,2026-11-02,online,paid,200.00
+O-010,2026-13-02,online,paid,10.00
